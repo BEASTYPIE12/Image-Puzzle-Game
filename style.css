@@ -1,0 +1,153 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Segoe UI, sans-serif;
+background:linear-gradient(135deg,#141e30,#243b55);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.container{
+width:95%;
+max-width:1100px;
+text-align:center;
+}
+
+h1{
+font-size:34px;
+margin-bottom:25px;
+letter-spacing:1px;
+}
+
+.controls{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+.controls input,
+.controls select{
+padding:10px 14px;
+border:none;
+border-radius:8px;
+background:#ffffff20;
+color:white;
+}
+
+button{
+padding:10px 18px;
+border:none;
+border-radius:8px;
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 15px rgba(0,0,0,0.4);
+}
+
+.game-area{
+display:flex;
+justify-content:center;
+gap:35px;
+flex-wrap:wrap;
+}
+
+.reference-card,
+.puzzle-card{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:14px;
+backdrop-filter:blur(15px);
+box-shadow:0 12px 30px rgba(0,0,0,0.4);
+}
+
+.reference-card img{
+width:220px;
+border-radius:10px;
+margin-top:10px;
+}
+
+#puzzle{
+width:420px;
+height:420px;
+display:grid;
+border-radius:10px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.piece{
+border:1px solid rgba(255,255,255,0.25);
+background-size:420px 420px;
+cursor:grab;
+transition:transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.piece.snap{
+animation:snap 0.25s ease;
+}
+
+@keyframes snap{
+
+0%{
+transform:scale(1.15);
+}
+
+100%{
+transform:scale(1);
+}
+}
+
+.piece:hover{
+transform:scale(1.03);
+box-shadow:0 5px 10px rgba(0,0,0,0.4);
+}
+
+#message{
+margin-top:25px;
+font-size:24px;
+color:#00ffc8;
+font-weight:bold;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+#puzzle{
+width:320px;
+height:320px;
+}
+
+.reference-card img{
+width:180px;
+}
+
+}
+
+@media(max-width:480px){
+
+.game-area{
+flex-direction:column;
+align-items:center;
+}
+
+#puzzle{
+width:260px;
+height:260px;
+}
+
+}

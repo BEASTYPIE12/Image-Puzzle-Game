@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Image Puzzle Game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧩 Image Puzzle Game</h1>
+
+<div class="controls">
+
+<input type="file" id="upload">
+
+<select id="size">
+<option value="3">3 x 3</option>
+<option value="4">4 x 4</option>
+<option value="5">5 x 5</option>
+</select>
+
+<button onclick="restartPuzzle()">Restart</button>
+
+</div>
+
+<div class="game-area">
+
+<div class="reference-card">
+<h3>Reference</h3>
+<img id="referenceImage">
+</div>
+
+<div class="puzzle-card">
+<div id="puzzle"></div>
+</div>
+
+</div>
+
+<h2 id="message"></h2>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
